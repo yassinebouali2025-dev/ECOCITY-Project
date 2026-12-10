@@ -1,0 +1,39 @@
+@startuml
+skinparam dpi 170
+skinparam shadowing false
+skinparam monochrome true
+actor "Ménage" as A
+participant "ecran : VueDeclaration" as V
+participant "ctrl : DeclarationController" as C
+participant "menage : Menage" as M
+participant "lot : LotPainSec" as L
+participant "gestion : GestionnaireLots" as G
+participant "e : Eleveur" as E
+A -> V : saisir poids, jours depuis cuisson
+A -> V : cliquer sur « Déclarer »
+V -> C : declarer("SEC", poids, jours)
+create L
+C -> L : new LotPainSec(menage, poids, jours)
+alt poids <= 0
+  L --> C : IllegalArgumentException
+  C --> V : afficherErreur("Poids invalide")
+else poids valide
+  C -> M : declarerLot(lot)
+  C -> G : ajouterLot(lot)
+  G -> G : notifierReceveurs(lot)
+  G -> L : determinerDestination()
+  L --> G : ELEVEUR
+  loop pour chaque éleveur de la même zone
+    G -> E : recevoirNotification("Nouveau lot de pain sec")
+  end
+  G --> C : nombre de receveurs notifiés
+  C -> L : determinerDestination()
+  L --> C : ELEVEUR
+  C -> L : calculerEcoPoints()
+  L --> C : points prévus
+  C --> V : afficherConfirmation(destination, points)
+  opt aucun receveur dans la zone
+    C --> V : afficherInformation("Lot en attente d'un receveur")
+  end
+end
+@enduml

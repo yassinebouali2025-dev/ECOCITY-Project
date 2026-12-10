@@ -1,0 +1,166 @@
+@startuml
+skinparam dpi 170
+skinparam shadowing false
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+skinparam nodesep 25
+skinparam ranksep 45
+interface Notifiable {
++recevoirNotification(message : String) : void
+}
+interface Valorisable {
++calculerEcoPoints() : int
++calculerImpactCO2() : double
+}
+interface Planifiable {
++planifier(date : LocalDateTime) : void
++annuler() : void
+}
+enum StatutLot {
+DISPONIBLE
+RESERVE
+COLLECTE
+EXPIRE
+}
+enum Filiere {
+ASSOCIATION
+ELEVEUR
+COMPOSTEUR
+}
+class Zone {
+-nom : String
+-gouvernorat : String
++estMemeZone(z : Zone) : boolean
+}
+abstract class Utilisateur {
+-id : int
+-nom : String
+-email : String
+-motDePasse : String
+-telephone : String
+-actif : boolean
+-notifications : List<String>
++seConnecter(email : String, mdp : String) : boolean
++{abstract} getRole() : String
++afficherProfil() : String
++recevoirNotification(message : String) : void
+}
+abstract class Donateur {
+-ecoPoints : int
++declarerLot(lot : LotPain) : void
++ajouterPoints(points : int) : void
+}
+class Boulangerie {
+-matriculeFiscal : String
++getRole() : String
++afficherProfil() : String
+}
+class Menage {
+-nbPersonnes : int
++getRole() : String
+}
+abstract class Receveur {
++reserverLot(lot : LotPain) : Collecte
++{abstract} getFiliere() : Filiere
+}
+class Association {
+-numeroAgrement : String
+-nbBeneficiaires : int
++getFiliere() : Filiere
++getRole() : String
+}
+class Eleveur {
+-typeBetail : String
+-capaciteKg : double
++getFiliere() : Filiere
++getRole() : String
+}
+class Composteur {
+-capaciteKg : double
++getFiliere() : Filiere
++getRole() : String
+}
+class Administrateur {
++desactiverCompte(u : Utilisateur) : void
++consulterImpactGlobal(g : GestionnaireLots) : double
++getRole() : String
+}
+abstract class LotPain {
+-idLot : int
+-poidsKg : double
+-dateDeclaration : LocalDateTime
+-photo : String
++setPoidsKg(p : double) : void
++{abstract} determinerDestination() : Filiere
++{abstract} calculerImpactCO2() : double
++{abstract} calculerEcoPoints() : int
+}
+class LotPainFrais {
+-heureCuisson : LocalTime
++LotPainFrais(d : Donateur, poids : double, heure : LocalTime)
++determinerDestination() : Filiere
++calculerImpactCO2() : double
++calculerEcoPoints() : int
+}
+class LotPainSec {
+-joursDepuisCuisson : int
++LotPainSec(d : Donateur, poids : double, jours : int)
++determinerDestination() : Filiere
++calculerImpactCO2() : double
++calculerEcoPoints() : int
+}
+class LotPainAbime {
+-presenceMoisissure : boolean
++LotPainAbime(d : Donateur, poids : double, moisi : boolean)
++determinerDestination() : Filiere
++calculerImpactCO2() : double
++calculerEcoPoints() : int
+}
+class Collecte {
+-idCollecte : int
+-dateCollecte : LocalDateTime
+-confirmee : boolean
+-annulee : boolean
++planifier(date : LocalDateTime) : void
++annuler() : void
++confirmer() : void
+}
+class GestionnaireLots {
++ajouterReceveur(r : Receveur) : void
++ajouterLot(lot : LotPain) : int
++notifierReceveurs(lot : LotPain) : int
++lotsDisponiblesPour(r : Receveur) : List<LotPain>
++verifierExpirations() : void
++calculerImpactTotal() : double
++classementDonateurs() : List<Donateur>
+}
+class GestionnaireUtilisateurs {
++inscrire(u : Utilisateur) : void
++authentifier(email : String, mdp : String) : Utilisateur
++listerUtilisateurs() : List<Utilisateur>
+}
+Notifiable <|.. Utilisateur
+Utilisateur <|-- Donateur
+Utilisateur <|-- Receveur
+Utilisateur <|-- Administrateur
+Donateur <|-- Boulangerie
+Donateur <|-- Menage
+Receveur <|-- Association
+Receveur <|-- Eleveur
+Receveur <|-- Composteur
+Valorisable <|.. LotPain
+Planifiable <|.. Collecte
+LotPain <|-- LotPainFrais
+LotPain <|-- LotPainSec
+LotPain <|-- LotPainAbime
+Utilisateur "*" --> "1" Zone
+GestionnaireUtilisateurs o-- "0..*" Utilisateur
+Donateur "1" -- "0..*" LotPain : déclare
+Receveur "1" -- "0..*" Collecte : effectue
+Collecte "0..*" --> "1" LotPain : concerne
+GestionnaireLots "1" o-- "0..*" LotPain
+GestionnaireLots "1" o-- "0..*" Receveur
+LotPain --> StatutLot : statut
+LotPain ..> Filiere
+Receveur ..> Filiere
+@enduml

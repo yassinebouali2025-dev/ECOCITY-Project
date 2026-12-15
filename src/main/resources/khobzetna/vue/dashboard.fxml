@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.DashboardController" spacing="14">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Tableau de bord d'impact" styleClass="titre-section"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Actualiser" onAction="#rafraichir" styleClass="btn-secondaire"/>
+    </HBox>
+
+    <HBox spacing="14">
+        <VBox styleClass="stat-carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblKg" styleClass="stat-valeur"/>
+            <Label text="de pain sauvé" styleClass="stat-legende"/>
+        </VBox>
+        <VBox styleClass="stat-carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblCO2" styleClass="stat-valeur"/>
+            <Label text="de CO₂ évité (estimation)" styleClass="stat-legende"/>
+        </VBox>
+        <VBox styleClass="stat-carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblCollectes" styleClass="stat-valeur"/>
+            <Label text="lots collectés" styleClass="stat-legende"/>
+        </VBox>
+        <VBox styleClass="stat-carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblDisponibles" styleClass="stat-valeur"/>
+            <Label text="lots disponibles" styleClass="stat-legende"/>
+        </VBox>
+        <VBox styleClass="stat-carte" HBox.hgrow="ALWAYS">
+            <Label fx:id="lblExpires" styleClass="stat-valeur"/>
+            <Label text="lots expirés" styleClass="stat-legende"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="14" VBox.vgrow="ALWAYS">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Kilogrammes sauvés par filière" styleClass="etiquette"/>
+            <PieChart fx:id="pieFilieres" legendVisible="false" VBox.vgrow="ALWAYS"/>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="Classement des donateurs" styleClass="etiquette"/>
+            <TableView fx:id="tvClassement" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colRang" text="Rang" minWidth="55" prefWidth="60" maxWidth="80"/>
+                    <TableColumn fx:id="colNom" text="Donateur" minWidth="140"/>
+                    <TableColumn fx:id="colProfil" text="Profil" minWidth="100"/>
+                    <TableColumn fx:id="colPoints" text="Éco-points" minWidth="90"/>
+                    <TableColumn fx:id="colNbLots" text="Lots"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </HBox>
+</VBox>

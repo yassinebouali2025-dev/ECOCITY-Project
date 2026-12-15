@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.UtilisateursController" spacing="10">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+    <Label text="Gestion des utilisateurs" styleClass="titre-section"/>
+    <TableView fx:id="tvUtilisateurs" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="Id" minWidth="55" prefWidth="60" maxWidth="80"/>
+            <TableColumn fx:id="colNom" text="Nom" minWidth="160"/>
+            <TableColumn fx:id="colEmail" text="Email" minWidth="160"/>
+            <TableColumn fx:id="colRole" text="Profil" minWidth="100"/>
+            <TableColumn fx:id="colZone" text="Zone"/>
+            <TableColumn fx:id="colActif" text="Compte"/>
+        </columns>
+    </TableView>
+    <HBox spacing="8">
+        <Button text="Désactiver le compte" onAction="#desactiver" styleClass="btn-danger"/>
+        <Button text="Réactiver le compte" onAction="#reactiver" styleClass="btn-secondaire"/>
+        <Button text="Actualiser" onAction="#rafraichir" styleClass="btn-secondaire"/>
+    </HBox>
+    <Label fx:id="lblMessage" wrapText="true"/>
+</VBox>

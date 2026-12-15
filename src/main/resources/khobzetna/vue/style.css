@@ -1,0 +1,71 @@
+.root {
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 13px;
+    -fx-base: #f6f1e7;
+    -fx-background: #f6f1e7;
+}
+.fond { -fx-background-color: linear-gradient(to bottom right, #f3e3c3, #e6efd8); }
+.carte {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 14, 0.1, 0, 3);
+}
+.titre-app { -fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: #8a5a1c; }
+.sous-titre { -fx-text-fill: #5c6b4a; -fx-font-size: 13px; }
+.titre-section { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #3f5a2b; }
+.etiquette { -fx-font-weight: bold; -fx-text-fill: #4a4a4a; }
+.aide { -fx-text-fill: #777777; -fx-font-size: 11.5px; }
+
+.barre { -fx-background-color: #3f5a2b; }
+.titre-barre { -fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold; }
+.info-barre { -fx-text-fill: #e8f0dc; }
+.nav { -fx-background-color: #e9e1cf; }
+.nav-btn {
+    -fx-background-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 10 14 10 14;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+.nav-btn:hover { -fx-background-color: #d9cfb6; }
+.nav-btn.actif { -fx-background-color: #3f5a2b; -fx-text-fill: white; -fx-font-weight: bold; }
+
+.btn-primaire {
+    -fx-background-color: #4f7d2c;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16 8 16;
+    -fx-cursor: hand;
+}
+.btn-primaire:hover { -fx-background-color: #3f6823; }
+.btn-secondaire {
+    -fx-background-color: #f0e8d4;
+    -fx-text-fill: #3a3a3a;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+.btn-secondaire:hover { -fx-background-color: #e2d6b8; }
+.btn-danger {
+    -fx-background-color: #b3402f;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 6 12 6 12;
+    -fx-cursor: hand;
+}
+
+.erreur { -fx-text-fill: #b3261e; -fx-font-weight: bold; }
+.succes { -fx-text-fill: #2e7d32; -fx-font-weight: bold; }
+
+.points { -fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #8a5a1c; }
+.stat-carte {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-padding: 14 18 14 18;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 8, 0.1, 0, 2);
+}
+.stat-valeur { -fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #3f5a2b; }
+.stat-legende { -fx-text-fill: #666666; }
+.table-view { -fx-background-radius: 8; }
+.text-field, .combo-box, .password-field { -fx-background-radius: 6; }

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<StackPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="khobzetna.controleur.LoginController" styleClass="fond">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+    <VBox alignment="TOP_CENTER" spacing="6" maxWidth="460" styleClass="carte">
+        <padding><Insets top="24" right="28" bottom="24" left="28"/></padding>
+        <Label text="KHOBZETNA" styleClass="titre-app"/>
+        <Label text="Du pain sauvé, pas jeté." styleClass="sous-titre"/>
+        <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <tabs>
+                <Tab text="Connexion">
+                    <content>
+                        <VBox spacing="10">
+                            <padding><Insets top="18" right="4" bottom="4" left="4"/></padding>
+                            <Label text="Email" styleClass="etiquette"/>
+                            <TextField fx:id="tfEmail" promptText="vous@exemple.tn"/>
+                            <Label text="Mot de passe" styleClass="etiquette"/>
+                            <PasswordField fx:id="pfMdp" promptText="••••" onAction="#seConnecter"/>
+                            <Button text="Se connecter" onAction="#seConnecter" maxWidth="Infinity" styleClass="btn-primaire"/>
+                            <Label fx:id="lblErreurConnexion" wrapText="true" styleClass="erreur"/>
+                            <Separator/>
+                            <Label wrapText="true" styleClass="aide"
+                                   text="Comptes de démonstration (mot de passe 1234) :&#10;baraka@demo.tn (boulangerie) · menage@demo.tn (ménage)&#10;assoc@demo.tn · eleveur@demo.tn · compost@demo.tn&#10;Administrateur : admin@khobzetna.tn / admin"/>
+                        </VBox>
+                    </content>
+                </Tab>
+                <Tab text="Inscription">
+                    <content>
+                        <ScrollPane fitToWidth="true" prefHeight="470" style="-fx-background-color: transparent;">
+                            <content>
+                                <VBox spacing="8">
+                                    <padding><Insets top="14" right="8" bottom="8" left="4"/></padding>
+                                    <Label text="Je suis" styleClass="etiquette"/>
+                                    <ComboBox fx:id="cbProfil" maxWidth="Infinity" onAction="#profilChange"/>
+                                    <Label text="Nom (ou raison sociale)" styleClass="etiquette"/>
+                                    <TextField fx:id="tfNom"/>
+                                    <Label text="Email" styleClass="etiquette"/>
+                                    <TextField fx:id="tfEmailIns"/>
+                                    <Label text="Mot de passe (4 caractères minimum)" styleClass="etiquette"/>
+                                    <PasswordField fx:id="pfMdpIns"/>
+                                    <Label text="Téléphone" styleClass="etiquette"/>
+                                    <TextField fx:id="tfTelephone" promptText="ex. 20123456"/>
+                                    <Label text="Zone" styleClass="etiquette"/>
+                                    <ComboBox fx:id="cbZone" maxWidth="Infinity"/>
+                                    <Label text="Informations propres au profil" styleClass="etiquette"/>
+                                    <TextField fx:id="tfExtra1"/>
+                                    <TextField fx:id="tfExtra2"/>
+                                    <Button text="Créer mon compte" onAction="#sinscrire" maxWidth="Infinity" styleClass="btn-primaire"/>
+                                    <Label fx:id="lblErreurInscription" wrapText="true" styleClass="erreur"/>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
+                    </content>
+                </Tab>
+            </tabs>
+        </TabPane>
+    </VBox>
+</StackPane>

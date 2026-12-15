@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.ProfilController" spacing="18">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+        <Label text="Mon profil" styleClass="titre-section"/>
+        <TextArea fx:id="taProfil" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <VBox spacing="9" prefWidth="340" styleClass="carte">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label text="Modifier mes informations" styleClass="titre-section"/>
+        <Label text="Nom" styleClass="etiquette"/>
+        <TextField fx:id="tfNom"/>
+        <Label text="Téléphone" styleClass="etiquette"/>
+        <TextField fx:id="tfTelephone"/>
+        <Label text="Zone" styleClass="etiquette"/>
+        <ComboBox fx:id="cbZone" maxWidth="Infinity"/>
+        <Label text="Nouveau mot de passe (laisser vide pour ne pas changer)" styleClass="etiquette" wrapText="true"/>
+        <PasswordField fx:id="pfNouveauMdp"/>
+        <Button text="Enregistrer" onAction="#enregistrer" maxWidth="Infinity" styleClass="btn-primaire"/>
+        <Label fx:id="lblMessage" wrapText="true"/>
+    </VBox>
+</HBox>

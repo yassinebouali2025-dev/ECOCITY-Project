@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.DeclarationController" spacing="18">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+    <VBox spacing="9" prefWidth="360" minWidth="340" styleClass="carte">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label text="Déclarer un lot de pain" styleClass="titre-section"/>
+
+        <Label text="État du pain" styleClass="etiquette"/>
+        <ComboBox fx:id="cbEtat" maxWidth="Infinity" onAction="#etatChange"/>
+
+        <Label text="Poids (kg)" styleClass="etiquette"/>
+        <TextField fx:id="tfPoids" promptText="ex. 2.5"/>
+
+        <VBox fx:id="boxFrais" spacing="6">
+            <Label text="Heure de cuisson (HH:mm)" styleClass="etiquette"/>
+            <TextField fx:id="tfHeure" text="06:00"/>
+        </VBox>
+        <VBox fx:id="boxSec" spacing="6">
+            <Label text="Jours depuis la cuisson" styleClass="etiquette"/>
+            <TextField fx:id="tfJours" text="2"/>
+        </VBox>
+        <VBox fx:id="boxAbime" spacing="6">
+            <CheckBox fx:id="cbMoisi" text="Présence de moisissure"/>
+        </VBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button text="Ajouter une photo (facultatif)" onAction="#choisirPhoto" styleClass="btn-secondaire"/>
+            <Label fx:id="lblPhoto" text="Aucune photo" styleClass="aide"/>
+        </HBox>
+
+        <Label fx:id="lblApercu" wrapText="true" styleClass="aide"/>
+        <Button text="Déclarer le lot" onAction="#declarer" maxWidth="Infinity" styleClass="btn-primaire"/>
+        <Label fx:id="lblMessage" wrapText="true"/>
+    </VBox>
+
+    <VBox spacing="10" HBox.hgrow="ALWAYS">
+        <HBox alignment="CENTER_LEFT" spacing="12">
+            <Label text="Mon solde :" styleClass="etiquette"/>
+            <Label fx:id="lblPoints" styleClass="points"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Actualiser" onAction="#rafraichir" styleClass="btn-secondaire"/>
+        </HBox>
+        <Label text="Historique de mes lots" styleClass="titre-section"/>
+        <TableView fx:id="tvLots" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colId" text="N°" minWidth="55" prefWidth="60" maxWidth="80"/>
+                <TableColumn fx:id="colEtat" text="État" minWidth="60"/>
+                <TableColumn fx:id="colPoids" text="Poids" minWidth="80"/>
+                <TableColumn fx:id="colDate" text="Déclaré le" minWidth="120"/>
+                <TableColumn fx:id="colDestination" text="Destination" minWidth="100"/>
+                <TableColumn fx:id="colStatut" text="Statut" minWidth="90"/>
+            </columns>
+        </TableView>
+        <Label text="Notifications" styleClass="etiquette"/>
+        <ListView fx:id="lvNotifications" prefHeight="130"/>
+    </VBox>
+</HBox>

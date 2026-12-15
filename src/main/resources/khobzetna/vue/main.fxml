@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="khobzetna.controleur.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="barre">
+            <padding><Insets top="12" right="18" bottom="12" left="18"/></padding>
+            <Label text="KHOBZETNA" styleClass="titre-barre"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblUtilisateur" styleClass="info-barre"/>
+            <Button text="Déconnexion" onAction="#deconnexion" styleClass="btn-secondaire"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox fx:id="navBox" spacing="4" prefWidth="200" styleClass="nav">
+            <padding><Insets top="14" right="8" bottom="14" left="8"/></padding>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contenu"/>
+    </center>
+</BorderPane>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.LotsDisponiblesController" spacing="10">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Lots disponibles pour moi" styleClass="titre-section"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblFiliere" styleClass="aide"/>
+        <Button text="Actualiser" onAction="#rafraichir" styleClass="btn-secondaire"/>
+    </HBox>
+
+    <TableView fx:id="tvLots" VBox.vgrow="ALWAYS" minHeight="90" prefHeight="200">
+        <columns>
+            <TableColumn fx:id="colId" text="N°" minWidth="55" prefWidth="60" maxWidth="80"/>
+            <TableColumn fx:id="colDonateur" text="Donateur" minWidth="140"/>
+            <TableColumn fx:id="colEtat" text="État" minWidth="60"/>
+            <TableColumn fx:id="colPoids" text="Poids" minWidth="80"/>
+            <TableColumn fx:id="colDetail" text="Détail" minWidth="140"/>
+            <TableColumn fx:id="colDate" text="Déclaré le" minWidth="120"/>
+        </columns>
+    </TableView>
+    <Button text="Réserver le lot sélectionné" onAction="#reserver" styleClass="btn-primaire"/>
+
+    <Label text="Mes collectes" styleClass="titre-section"/>
+    <TableView fx:id="tvCollectes" VBox.vgrow="ALWAYS" minHeight="90" prefHeight="170">
+        <columns>
+            <TableColumn fx:id="colCId" text="N°" minWidth="55" prefWidth="60" maxWidth="80"/>
+            <TableColumn fx:id="colCLot" text="Lot" minWidth="150"/>
+            <TableColumn fx:id="colCDonateur" text="Donateur" minWidth="140"/>
+            <TableColumn fx:id="colCStatut" text="Statut" minWidth="170"/>
+        </columns>
+    </TableView>
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Label text="Date :" styleClass="etiquette"/>
+        <DatePicker fx:id="dpDate" prefWidth="140"/>
+        <Label text="Heure :" styleClass="etiquette"/>
+        <TextField fx:id="tfHeure" text="09:00" prefWidth="70"/>
+        <Button text="Planifier" onAction="#planifier" styleClass="btn-secondaire"/>
+        <Button text="Confirmer la collecte" onAction="#confirmer" styleClass="btn-primaire"/>
+        <Button text="Annuler" onAction="#annuler" styleClass="btn-danger"/>
+    </HBox>
+    <Label fx:id="lblMessage" wrapText="true"/>
+    <Label text="Notifications" styleClass="etiquette"/>
+    <ListView fx:id="lvNotifications" prefHeight="80" minHeight="60"/>
+</VBox>

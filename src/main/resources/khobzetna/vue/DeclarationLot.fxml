@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Vue (MVC) : uniquement la mise en page. La logique est dans DeclarationController. -->
+<VBox spacing="14" prefWidth="460" xmlns="http://javafx.com/javafx/11"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="khobzetna.controleur.DeclarationController">
+    <padding>
+        <Insets top="24" right="28" bottom="24" left="28"/>
+    </padding>
+
+    <Label text="Déclarer un lot de pain" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+    <Label fx:id="labelDonateur" style="-fx-text-fill: #555555;"/>
+
+    <Label text="Type de pain"/>
+    <ComboBox fx:id="comboType" promptText="Choisir un type" maxWidth="Infinity"
+              onAction="#onTypeChange"/>
+
+    <Label text="Poids (kg)"/>
+    <TextField fx:id="champPoids" promptText="Exemple : 2,5"/>
+
+    <!-- Les 3 zones ci-dessous : une seule est visible selon le type choisi -->
+    <VBox fx:id="zoneFrais" spacing="6" visible="false" managed="false">
+        <Label text="Heure de cuisson (HH:mm)"/>
+        <TextField fx:id="champHeureCuisson" promptText="Exemple : 06:30"/>
+    </VBox>
+
+    <VBox fx:id="zoneSec" spacing="6" visible="false" managed="false">
+        <Label text="Jours depuis la cuisson"/>
+        <TextField fx:id="champJours" promptText="Exemple : 3"/>
+    </VBox>
+
+    <VBox fx:id="zoneAbime" spacing="6" visible="false" managed="false">
+        <CheckBox fx:id="checkMoisissure" text="Présence de moisissure"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Choisir une photo (facultatif)" onAction="#onChoisirPhoto"/>
+        <Label fx:id="labelPhoto" text="Aucune photo"/>
+    </HBox>
+
+    <Button fx:id="boutonDeclarer" text="Déclarer" maxWidth="Infinity" defaultButton="true"
+            onAction="#onDeclarer"
+            style="-fx-background-color: #2e7d32; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+    <Label fx:id="labelMessage" wrapText="true"/>
+</VBox>
